@@ -123,10 +123,4 @@ public class DomainNavLinkChecker {
             System.out.println("UNREACHABLE / ERROR (HTTP " + statusCode + ")");
         }
     }
-}
-```[span_0](start_span)[span_0](end_span)
-
-Compile and run with:
-```bash
-javac TestDomainNavLinkChecker.java DomainNavLinkChecker.java && java TestDomainNavLinkChecker
-  
+}  
