@@ -9,7 +9,7 @@ public class DomainNavLinkChecker {
 
     public void verifyDomainNavigationLinks(
             String baseUrlString, int maxLinks, int fetchTimeoutMs, int checkTimeoutMs) throws IOException {
-        URL baseUrl = new URL(baseUrlString);
+        URL baseUrl = URI.create(baseUrlString).toURL();
         String targetDomain = baseUrl.getHost().replaceFirst("^www\\.", "");
 
         System.out.println("Fetching homepage from: " + baseUrlString + " ...");
@@ -26,7 +26,7 @@ public class DomainNavLinkChecker {
     }
 
     public String fetchHtml(String urlString, int timeoutMs) throws IOException {
-        URL url = new URL(urlString);
+        URL url = URI.create(urlString).toURL();
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         conn.setRequestMethod("GET");
         conn.setRequestProperty("User-Agent", USER_AGENT);
@@ -86,7 +86,7 @@ public class DomainNavLinkChecker {
                 continue;
             }
             try {
-                URL resolvedUrl = new URL(baseUrl, rawHref);
+                URL resolvedUrl = baseUrl.toURI().resolve(rawHref).toURL();
                 String fullUrl = resolvedUrl.toString();
                 if (fullUrl.contains(targetDomain)
                         && !fullUrl.equals(baseUrlString)
@@ -108,7 +108,7 @@ public class DomainNavLinkChecker {
 
     private HttpURLConnection openConfiguredConnection(String targetUrl, String method, int timeoutMs)
             throws IOException {
-        HttpURLConnection conn = (HttpURLConnection) new URL(targetUrl).openConnection();
+        HttpURLConnection conn = (HttpURLConnection) URI.create(targetUrl).toURL().openConnection();
         conn.setRequestMethod(method);
         conn.setRequestProperty("User-Agent", USER_AGENT);
         conn.setConnectTimeout(timeoutMs);
