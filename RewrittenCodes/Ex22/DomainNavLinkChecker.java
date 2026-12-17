@@ -93,7 +93,7 @@ public class DomainNavLinkChecker {
                         && !fullUrl.equals(baseUrlString + "/")) {
                     navLinks.add(fullUrl);
                 }
-            } catch (MalformedURLException ignored) {
+            } catch (MalformedURLException | URISyntaxException | IllegalArgumentException ignored) {
             }
         }
         return navLinks;
