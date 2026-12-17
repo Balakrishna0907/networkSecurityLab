@@ -4,7 +4,7 @@ import java.util.*;
 
 public class URLHeaderInspector {
     public void inspect(String urlString) throws IOException {
-        URL url = new URL(urlString);
+        URL url = URI.create(urlString).toURL()
         printUrlComponents(url);
         printHttpHeaders(url);
     }
