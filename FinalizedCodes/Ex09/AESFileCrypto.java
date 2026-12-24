@@ -33,7 +33,7 @@ public class AESFileCrypto {
     /**
      * Generates a new random 128-bit AES secret key.
      *
-     * @return a newly generated {@link SecretKey} for AES file encryption and decryption
+     * @return a newly generated {@link SecretKey} for AES encryption and decryption
      * @throws NoSuchAlgorithmException if the AES algorithm is not available in the JVM
      */
     public SecretKey generateKey() throws NoSuchAlgorithmException {
